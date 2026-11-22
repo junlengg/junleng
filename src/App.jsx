@@ -24,39 +24,75 @@ const socials = [
 
 const experience = [
   {
+    period: 'Oct - Dec 2026',
+    role: 'Robotics Software Intern',
+    company: 'DEEP Robotics',
+    note: 'Hangzhou, China',
+    description: (
+      <>
+        Built a bilingual (English/Chinese) voice-control app for the Lite3 quadruped on my own. It runs fully on
+        local models (faster-whisper, Qwen 2.5 3B, Piper TTS) and uses LLM function calling to turn conversation into
+        robot commands. Every action goes through a FastAPI server with a wake word, an action allowlist, and
+        telemetry and posture checks. All stationary actions are verified on the physical robot. I was also lead
+        developer on a 4-week team project porting the app to the Bobcat S10 with voice-and-vision person following,
+        ran the company&apos;s reinforcement-learning pipeline and simulator on rented GPUs, and prototyped a basic
+        vision-language-action (VLA) model on the robot&apos;s camera stream.
+      </>
+    ),
+    tags: ['Python', 'FastAPI', 'Qwen 2.5', 'faster-whisper', 'Piper TTS', 'LLM function calling', 'RL simulation'],
+  },
+  {
     period: 'Oct 2022 - Oct 2024',
     role: 'Administrative Support Assistant',
     company: 'Republic of Singapore Navy',
     note: 'National Service',
     description:
-      'Gave administrative support using Excel with basic VBA. Ran the Postman call-up system for NSmen returning for In-Camp Training.',
+      'Automated Excel record-keeping with VBA and managed In-Camp Training call-ups for NSmen through the Postman system.',
     tags: ['Excel', 'VBA'],
   },
   {
-    period: 'Mar 2022 - Aug 2022',
+    period: 'Mar - Aug 2022',
     role: 'Software Developer',
     company: 'Aktus M.U. Kreativ',
     note: 'Freelance',
-    description: (
-      <>
-        Came back after my internship to keep building the company attendance web app for about 100 employees.
-        Cut clock-in time by <strong className="font-medium text-fg">90%</strong>. Checked clock-in location
-        through the Google Maps API with about <strong className="font-medium text-fg">99%</strong> accuracy.
-      </>
-    ),
+    description:
+      'As the sole developer, replaced paper timesheets for about 100 employees with a clock-in web app. Blocked off-site clock-ins by checking each device\'s location against the office address with the Google Maps API.',
     tags: ['JavaScript', 'Flask', 'Firestore', 'Google Maps API'],
   },
   {
-    period: 'Mar 2021 - Jul 2021',
+    period: 'Mar - Jul 2021',
     role: 'Software Developer Intern',
     company: 'Aktus M.U. Kreativ',
     note: 'Internship',
-    description: 'My first software job. Started work on the attendance web app with JavaScript, Flask and Google Firestore.',
-    tags: ['JavaScript', 'Flask', 'Firestore'],
+    description:
+      'My first software job. Unblocked the move from MVP to beta by fixing the Firestore security rules, and stopped duplicate clock-ins caused by page refreshes.',
+    tags: ['JavaScript', 'Firestore'],
   },
 ];
 
 const projects = [
+  {
+    title: 'Monte Carlo Risk Engine',
+    meta: 'Personal project · 2026',
+    description: (
+      <>
+        Risk and backtesting engine that compares five position-sizing rules (buy-and-hold, volatility targeting, HMM
+        regimes, GBM-VaR and Heston-VaR) under one cost model, with 10 bps transaction costs and a one-period signal
+        lag. Sizes positions from 95% VaR by simulating{' '}
+        <strong className="font-medium text-fg">2,500</strong> correlated GBM and Heston-style paths per 21-day
+        rebalance, with a 2% loss budget and a 2x leverage cap. Includes a 3-regime Gaussian HMM written from scratch
+        (EM with forward-backward), with the core math covered by 19 pytest tests.
+      </>
+    ),
+    tags: ['Python', 'NumPy', 'pandas', 'pytest', 'Monte Carlo', 'HMM'],
+  },
+  {
+    title: 'Kaki',
+    meta: 'Founder · Oct 2026 - present',
+    description:
+      'Mobile app for finding pickup futsal games at free public courts in Singapore. Started because friends found paid booking apps (about $20 per game) too expensive. Courts are pre-loaded, and new ones go live only after admin approval. App Store and Play Store release in progress, with an application to the SUTD Baby Shark Fund in December 2026.',
+    tags: ['React Native', 'Expo', 'PostgreSQL'],
+  },
   {
     title: 'SuperCart',
     meta: 'Team project · Jan - Mar 2026',
@@ -64,14 +100,14 @@ const projects = [
     imageAlt: 'SuperCart grocery-checkout prototype using YOLOv8 object detection on a Raspberry Pi',
     description: (
       <>
-        Python object-detection pipeline for a Raspberry Pi grocery-checkout prototype. YOLOv8 runs on a Raspberry Pi
-        Camera Module. Each detection is mapped to a product ID and price, then sent as JSON to the team&apos;s
-        checkout interface. Reached <strong className="font-medium text-fg">89%</strong> item-detection success
-        across 15 controlled trials, against an 85% target. I traced the failures to lighting variation, partial
-        occlusion and limited training data.
+        Led the software and Raspberry Pi work in a 5-person team. Built a real-time grocery-checkout pipeline that
+        runs YOLOv8n with ByteTrack on a live camera feed and pushes cart updates to the checkout UI over Socket.IO.
+        Tracked detections map to a product catalog for cart totals. Identified{' '}
+        <strong className="font-medium text-fg">14 of 15</strong> items (93%) against an 85% target with no false
+        positives, and traced the one miss to partial occlusion.
       </>
     ),
-    tags: ['Python', 'YOLOv8', 'Raspberry Pi', 'Computer vision'],
+    tags: ['Python', 'YOLOv8', 'ByteTrack', 'OpenCV', 'Flask', 'Socket.IO', 'Raspberry Pi'],
   },
   {
     title: 'FragmentAI',
@@ -81,49 +117,45 @@ const projects = [
     imageAlt: 'FragmentAI task-planning web app built with React and the ChatGPT API',
     description:
       'Task-planning app that turns a typed prompt into a personalised task list through the ChatGPT API. Google sign-in, with tasks and chat history stored in Firestore.',
-    tags: ['React', 'ChatGPT API', 'Firestore', 'Tailwind CSS', 'ShadCN/UI', 'Vercel'],
+    tags: ['React', 'ChatGPT API', 'Firestore', 'Tailwind CSS', 'Vercel'],
   },
 ];
 
 const education = [
   {
-    period: '2025 - 2029',
+    period: '2025 - May 2029',
     school: 'Singapore University of Technology and Design',
     credential: 'Bachelor of Engineering, Computer Science and Design',
     coursework: [
-      'Data Driven World',
-      'Computational Thinking for Design',
-      'Linear Algebra',
-      'Multivariable Calculus',
-      'Optimisation',
-      'Probability and Statistics',
-      'Spatial Design World',
+      'Data Driven World (algorithms, intro ML)',
+      'Modelling Uncertainty (probability, statistics)',
+      'Modelling Space and Systems (linear algebra)',
     ],
   },
   {
     period: 'Sep - Dec 2026',
     school: 'Zhejiang University',
-    credential: 'Exchange semester',
+    credential: 'Exchange, DGIT Programme (Hangzhou, China)',
   },
   {
     period: '2019 - 2021',
     school: 'Nanyang Polytechnic',
-    credential: 'Diploma in Information Technology, Artificial Intelligence',
+    credential: 'Diploma in Information Technology, AI Specialization',
   },
 ];
 
 const skills = [
-  { title: 'Languages', items: 'Python, JavaScript, SQL' },
-  { title: 'Frameworks and tools', items: 'Flask, React, Git' },
+  { title: 'Languages', items: 'Python, JavaScript, SQL, HTML/CSS. English, Mandarin (conversational)' },
   {
-    title: 'Foundations',
-    items: 'Data structures and algorithms, object-oriented programming, computer vision, intro machine learning',
+    title: 'AI and ML',
+    items: 'LLM function calling, Qwen 2.5, faster-whisper, Piper TTS, YOLOv8, ByteTrack, OpenCV, RL simulation, HMMs',
   },
-  {
-    title: 'Used in projects',
-    items: 'YOLOv8, Raspberry Pi, Google Firestore, Google Maps API, ChatGPT API, Tailwind CSS, ShadCN/UI, Vercel',
-  },
+  { title: 'Frameworks', items: 'FastAPI, Flask, React Native, Expo, NumPy, pandas' },
+  { title: 'Tools', items: 'Git/GitHub, PostgreSQL, Google Firestore, Jupyter, pytest, Raspberry Pi' },
 ];
+
+// The exchange runs Sep to Dec 2026; copy switches to past tense once it ends.
+const exchangeOver = new Date() >= new Date(2027, 0, 1);
 
 const linkClass = 'font-medium text-brand underline-offset-4 transition hover:underline';
 
@@ -217,14 +249,15 @@ function App() {
                   <a href="/">Poh Jun Leng</a>
                 </h1>
                 <h2 className="mt-3 text-lg font-medium tracking-tight text-fg sm:text-xl">
-                  Software Engineering Student
+                  Computer Science and Design Student
                 </h2>
                 <p className="mt-4 max-w-xs leading-normal">
-                  Software engineering student at SUTD. Python, Flask, computer vision.
+                  I build ML systems that run on real hardware: LLM-driven robots, computer vision, Monte Carlo
+                  risk models.
                 </p>
                 <p className="mt-6 inline-flex items-center gap-2 text-sm text-fg-muted">
                   <span className="size-1.5 rounded-full bg-brand-bright" aria-hidden="true" />
-                  Open to software engineering internships
+                  Seeking an ML/AI internship, Sep - Dec 2027
                 </p>
 
                 <nav className="mt-16 hidden lg:block" aria-label="In-page navigation">
@@ -285,23 +318,25 @@ function App() {
                 <div className="space-y-4 leading-relaxed">
                   <p>
                     I&apos;m a Computer Science and Design student at the{' '}
-                    <span className="text-fg">Singapore University of Technology and Design</span>, looking for
-                    a software engineering internship. From September to December 2026 I&apos;m on exchange at{' '}
-                    <span className="text-fg">Zhejiang University</span>.
+                    <span className="text-fg">Singapore University of Technology and Design</span>, graduating in
+                    2029 and looking for an ML/AI internship from September to December 2027.{' '}
+                    {exchangeOver ? 'I spent September to December 2026 on exchange at' : 'From September to December 2026 I\'m on exchange at'}{' '}
+                    <span className="text-fg">Zhejiang University</span> in Hangzhou.
                   </p>
                   <p>
-                    My first software job was at Aktus M.U. Kreativ. I worked on the company attendance web app as an
-                    intern in 2021 and came back as a freelancer in 2022. It was built for about 100 employees with
-                    JavaScript, <span className="text-fg">Flask</span> and Google Firestore, and it cut clock-in
-                    time by 90%.
+                    {exchangeOver ? 'During the exchange I interned' : 'Alongside it I\'m interning'} at{' '}
+                    <span className="text-fg">DEEP Robotics</span>, where I built a bilingual voice-control app for
+                    the Lite3 quadruped that runs entirely on local models and turns conversation into robot commands
+                    through LLM function calling.
                   </p>
                   <p>
-                    At SUTD I worked on <span className="text-fg">SuperCart</span>, a computer vision checkout
-                    prototype that runs YOLOv8 on a Raspberry Pi. I also built{' '}
+                    Outside of that I built a{' '}
                     <a href="#projects" className={linkClass}>
-                      FragmentAI
-                    </a>
-                    , a React task-planning app on the ChatGPT API.
+                      Monte Carlo risk engine
+                    </a>{' '}
+                    with a from-scratch HMM, led the software for <span className="text-fg">SuperCart</span>, a
+                    real-time computer vision checkout, and I&apos;m founding <span className="text-fg">Kaki</span>, a
+                    mobile app for pickup futsal at free public courts in Singapore.
                   </p>
                 </div>
               </Section>
@@ -327,6 +362,7 @@ function App() {
                     <Entry
                       key={project.title}
                       aside={
+                        project.image ? (
                         <img
                           src={project.image}
                           alt={project.imageAlt}
@@ -335,6 +371,9 @@ function App() {
                           height="113"
                           className="mt-1 aspect-video w-40 rounded border-2 border-line object-cover transition group-hover:border-line-strong sm:w-full"
                         />
+                        ) : (
+                          <DateLabel>{project.meta.split(' · ').pop()}</DateLabel>
+                        )
                       }
                     >
                       <h3 className="font-medium leading-snug text-fg">
@@ -357,7 +396,9 @@ function App() {
                           project.title
                         )}
                       </h3>
-                      <p className="mt-0.5 text-sm text-fg-subtle">{project.meta}</p>
+                      <p className="mt-0.5 text-sm text-fg-subtle">
+                        {project.image ? project.meta : project.meta.split(' · ')[0]}
+                      </p>
                       <p className="mt-2 text-sm leading-relaxed">{project.description}</p>
                       <Tags items={project.tags} />
                     </Entry>
