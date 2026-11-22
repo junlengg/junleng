@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, FileText, Github, Linkedin, Mail, Play } from 'lucide-react';
 
 const Motion = motion;
 
@@ -20,6 +20,7 @@ const socials = [
   { label: 'GitHub', href: GITHUB, icon: Github },
   { label: 'LinkedIn', href: LINKEDIN, icon: Linkedin },
   { label: 'Email', href: `mailto:${EMAIL}`, icon: Mail },
+  { label: 'Résumé (PDF, opens in a new tab)', title: 'Résumé', href: '/resume.pdf', icon: FileText, newTab: true },
 ];
 
 const experience = [
@@ -28,17 +29,14 @@ const experience = [
     role: 'Robotics Software Intern',
     company: 'DEEP Robotics',
     note: 'Hangzhou, China',
-    description: (
-      <>
-        Built a bilingual (English/Chinese) voice-control app for the Lite3 quadruped on my own. It runs fully on
-        local models (faster-whisper, Qwen 2.5 3B, Piper TTS) and uses LLM function calling to turn conversation into
-        robot commands. Every action goes through a FastAPI server with a wake word, an action allowlist, and
-        telemetry and posture checks. All stationary actions are verified on the physical robot. I was also lead
-        developer on a 4-week team project porting the app to the Bobcat S10 with voice-and-vision person following,
-        ran the company&apos;s reinforcement-learning pipeline and simulator on rented GPUs, and prototyped a basic
-        vision-language-action (VLA) model on the robot&apos;s camera stream.
-      </>
-    ),
+    bullets: [
+      'Built a bilingual (English/Chinese) voice-control app for the Lite3 quadruped on my own. It runs fully on local models (faster-whisper, Qwen 2.5 3B, Piper TTS) and uses LLM function calling to turn conversation into robot commands.',
+      'Gated every robot action behind a FastAPI server with a wake word, an action allowlist, and telemetry and posture checks.',
+      'Lead developer on a 4-week team project porting the app to the Bobcat S10 and adding voice-and-vision person following.',
+      "Ran the company's reinforcement-learning pipeline and simulator for the Lite3 on rented GPUs, and prototyped a basic vision-language-action (VLA) model on the robot's camera stream.",
+      // TODO(junleng): results bullet, e.g. end-to-end latency and command accuracy on N test utterances.
+    ],
+    video: null, // TODO(junleng): demo video URL, if the company allows.
     tags: ['Python', 'FastAPI', 'Qwen 2.5', 'faster-whisper', 'Piper TTS', 'LLM function calling', 'RL simulation'],
   },
   {
@@ -65,39 +63,38 @@ const experience = [
     company: 'Aktus M.U. Kreativ',
     note: 'Internship',
     description:
-      'My first software job. Unblocked the move from MVP to beta by fixing the Firestore security rules, and stopped duplicate clock-ins caused by page refreshes.',
+      'Unblocked the move from MVP to beta by fixing the Firestore security rules, and stopped duplicate clock-ins caused by page refreshes.',
     tags: ['JavaScript', 'Firestore'],
   },
 ];
 
+// Optional link fields on each project: href (title link), repo, demo, video.
+// Leave a field null to hide it.
 const projects = [
-  {
-    title: 'Monte Carlo Risk Engine',
-    meta: 'Personal project · 2026',
-    description: (
-      <>
-        Risk and backtesting engine that compares five position-sizing rules (buy-and-hold, volatility targeting, HMM
-        regimes, GBM-VaR and Heston-VaR) under one cost model, with 10 bps transaction costs and a one-period signal
-        lag. Sizes positions from 95% VaR by simulating{' '}
-        <strong className="font-medium text-fg">2,500</strong> correlated GBM and Heston-style paths per 21-day
-        rebalance, with a 2% loss budget and a 2x leverage cap. Includes a 3-regime Gaussian HMM written from scratch
-        (EM with forward-backward), with the core math covered by 19 pytest tests.
-      </>
-    ),
-    tags: ['Python', 'NumPy', 'pandas', 'pytest', 'Monte Carlo', 'HMM'],
-  },
   {
     title: 'Kaki',
     meta: 'Founder · Oct 2026 - present',
-    description:
-      'Mobile app for finding pickup futsal games at free public courts in Singapore. Started because friends found paid booking apps (about $20 per game) too expensive. Courts are pre-loaded, and new ones go live only after admin approval. App Store and Play Store release in progress, with an application to the SUTD Baby Shark Fund in December 2026.',
+    href: 'https://kaki-sg.com',
+    image: null, // TODO(junleng): set to '/kaki.webp' once the landing-page phone mockup screenshot is in /public.
+    imageAlt: 'Kaki mobile app for finding pickup futsal games at free public courts in Singapore',
+    waitlist: null, // TODO(junleng): waitlist number.
+    description: (
+      <>
+        Mobile app for finding pickup futsal games at free public courts in Singapore, started because friends found
+        paid booking apps (about $20 per game) too expensive. Launches with{' '}
+        <strong className="font-medium text-fg">51</strong> free courts. &ldquo;I&apos;m here now&rdquo; check-ins are
+        verified within 300 m of the court without storing the user&apos;s location, and community-submitted courts
+        are reviewed before they go live. The app is in testing, with the iOS and Android release in progress.
+      </>
+    ),
     tags: ['React Native', 'Expo', 'PostgreSQL'],
   },
   {
     title: 'SuperCart',
     meta: 'Team project · Jan - Mar 2026',
-    image: '/supercart.png',
+    image: '/supercart.webp',
     imageAlt: 'SuperCart grocery-checkout prototype using YOLOv8 object detection on a Raspberry Pi',
+    repo: null, // TODO(junleng): SuperCart repo URL.
     description: (
       <>
         Led the software and Raspberry Pi work in a 5-person team. Built a real-time grocery-checkout pipeline that
@@ -110,10 +107,26 @@ const projects = [
     tags: ['Python', 'YOLOv8', 'ByteTrack', 'OpenCV', 'Flask', 'Socket.IO', 'Raspberry Pi'],
   },
   {
+    title: 'HMM Regime Model & Monte Carlo Risk Engine',
+    meta: 'Personal project · 2026',
+    repo: null, // TODO(junleng): HMM / risk engine repo URL.
+    description: (
+      <>
+        A 3-regime Gaussian hidden Markov model written from scratch (EM with forward-backward), with the core math
+        covered by <strong className="font-medium text-fg">19</strong> pytest tests. It scales exposure by volatility
+        regime inside a risk and backtesting engine that compares five position-sizing rules (buy-and-hold, volatility
+        targeting, HMM regimes, GBM-VaR and Heston-VaR) under one cost model, with 10 bps transaction costs and a
+        one-period signal lag. The VaR rules size positions from 95% VaR by simulating 2,500 correlated GBM and
+        Heston-style paths per 21-day rebalance, with a 2% loss budget and a 2x leverage cap.
+      </>
+    ),
+    tags: ['Python', 'NumPy', 'pandas', 'pytest', 'HMM', 'Monte Carlo'],
+  },
+  {
     title: 'FragmentAI',
     meta: 'Live on Vercel',
     href: 'https://fragment-ai-jun-lengs-projects.vercel.app/',
-    image: '/fragmentai-preview.png',
+    image: '/fragmentai-preview.webp',
     imageAlt: 'FragmentAI task-planning web app built with React and the ChatGPT API',
     description:
       'Task-planning app that turns a typed prompt into a personalised task list through the ChatGPT API. Google sign-in, with tasks and chat history stored in Firestore.',
@@ -126,11 +139,6 @@ const education = [
     period: '2025 - May 2029',
     school: 'Singapore University of Technology and Design',
     credential: 'Bachelor of Engineering, Computer Science and Design',
-    coursework: [
-      'Data Driven World (algorithms, intro ML)',
-      'Modelling Uncertainty (probability, statistics)',
-      'Modelling Space and Systems (linear algebra)',
-    ],
   },
   {
     period: 'Sep - Dec 2026',
@@ -145,13 +153,14 @@ const education = [
 ];
 
 const skills = [
-  { title: 'Languages', items: 'Python, JavaScript, SQL, HTML/CSS. English, Mandarin (conversational)' },
+  { title: 'Languages', items: 'Python, JavaScript, SQL, HTML/CSS' },
   {
     title: 'AI and ML',
     items: 'LLM function calling, Qwen 2.5, faster-whisper, Piper TTS, YOLOv8, ByteTrack, OpenCV, RL simulation, HMMs',
   },
   { title: 'Frameworks', items: 'FastAPI, Flask, React Native, Expo, NumPy, pandas' },
   { title: 'Tools', items: 'Git/GitHub, PostgreSQL, Google Firestore, Jupyter, pytest, Raspberry Pi' },
+  { title: 'Spoken', items: 'English, Mandarin (conversational)' },
 ];
 
 // The exchange runs Sep to Dec 2026; copy switches to past tense once it ends.
@@ -223,6 +232,38 @@ function Entry({ aside, children }) {
   );
 }
 
+// Small repo / demo / video links under a card. Each one renders only when its URL is set.
+// They sit above the row-wide title link (z-20) so they stay clickable.
+function ItemLinks({ repo, demo, video }) {
+  const links = [
+    { label: 'Code', href: repo, icon: Github },
+    { label: 'Demo', href: demo, icon: ArrowUpRight },
+    { label: 'Video', href: video, icon: Play },
+  ].filter((link) => link.href);
+  if (links.length === 0) return null;
+
+  return (
+    <ul className="relative z-30 mt-3 flex flex-wrap gap-4" aria-label="Links">
+      {links.map(({ label, href, icon }) => {
+        const Icon = icon;
+        return (
+          <li key={label}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-fg transition hover:text-brand focus-visible:text-brand"
+            >
+              <Icon className="size-3.5" aria-hidden="true" />
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function DateLabel({ children }) {
   return <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-fg-subtle">{children}</p>;
 }
@@ -249,12 +290,9 @@ function App() {
                   <a href="/">Poh Jun Leng</a>
                 </h1>
                 <h2 className="mt-3 text-lg font-medium tracking-tight text-fg sm:text-xl">
-                  Computer Science and Design Student
+                  I build ML systems that run on real hardware.
                 </h2>
-                <p className="mt-4 max-w-xs leading-normal">
-                  I build ML systems that run on real hardware: LLM-driven robots, computer vision, Monte Carlo
-                  risk models.
-                </p>
+                <p className="mt-2 text-sm text-fg-subtle">CS &amp; Design @ SUTD</p>
                 <p className="mt-6 inline-flex items-center gap-2 text-sm text-fg-muted">
                   <span className="size-1.5 rounded-full bg-brand-bright" aria-hidden="true" />
                   Seeking an ML/AI internship, Sep - Dec 2027
@@ -292,16 +330,17 @@ function App() {
               </div>
 
               <ul className="mt-8 flex items-center gap-5" aria-label="Social links">
-                {socials.map(({ label, href, icon }) => {
+                {socials.map(({ label, title, href, icon, newTab }) => {
                   const Icon = icon;
+                  const external = newTab || href.startsWith('http');
                   return (
                   <li key={label}>
                     <a
                       href={href}
-                      target={href.startsWith('http') ? '_blank' : undefined}
-                      rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener noreferrer' : undefined}
                       aria-label={label}
-                      title={label}
+                      title={title ?? label}
                       className="block text-fg-subtle transition hover:text-fg"
                     >
                       <Icon className="size-6" />
@@ -330,10 +369,8 @@ function App() {
                     through LLM function calling.
                   </p>
                   <p>
-                    Outside of that I built a{' '}
-                    <a href="#projects" className={linkClass}>
-                      Monte Carlo risk engine
-                    </a>{' '}
+                    Outside of that I built a <span className="text-fg">Monte Carlo risk engine</span>{' '}
+                    {/* TODO(junleng): link "Monte Carlo risk engine" to the repo once it's public. */}
                     with a from-scratch HMM, led the software for <span className="text-fg">SuperCart</span>, a
                     real-time computer vision checkout, and I&apos;m founding <span className="text-fg">Kaki</span>, a
                     mobile app for pickup futsal at free public courts in Singapore.
@@ -349,7 +386,16 @@ function App() {
                         {item.role} <span className="text-fg-subtle">·</span> {item.company}
                       </h3>
                       <p className="mt-0.5 text-sm text-fg-subtle">{item.note}</p>
-                      <p className="mt-2 text-sm leading-relaxed">{item.description}</p>
+                      {item.bullets ? (
+                        <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed marker:text-fg-subtle">
+                          {item.bullets.map((bullet) => (
+                            <li key={bullet}>{bullet}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="mt-2 text-sm leading-relaxed">{item.description}</p>
+                      )}
+                      <ItemLinks video={item.video} />
                       <Tags items={item.tags} />
                     </Entry>
                   ))}
@@ -400,6 +446,12 @@ function App() {
                         {project.image ? project.meta : project.meta.split(' · ')[0]}
                       </p>
                       <p className="mt-2 text-sm leading-relaxed">{project.description}</p>
+                      {project.waitlist != null && (
+                        <p className="mt-2 text-sm leading-relaxed">
+                          <strong className="font-medium text-fg">{project.waitlist}</strong> people on the waitlist.
+                        </p>
+                      )}
+                      <ItemLinks repo={project.repo} demo={project.demo} video={project.video} />
                       <Tags items={project.tags} />
                     </Entry>
                   ))}
@@ -412,11 +464,6 @@ function App() {
                     <Entry key={item.school} aside={<DateLabel>{item.period}</DateLabel>}>
                       <h3 className="font-medium leading-snug text-fg">{item.school}</h3>
                       <p className="mt-0.5 text-sm">{item.credential}</p>
-                      {item.coursework && (
-                        <p className="mt-3 text-sm leading-relaxed text-fg-subtle">
-                          <span className="text-fg-muted">Coursework:</span> {item.coursework.join(', ')}.
-                        </p>
-                      )}
                     </Entry>
                   ))}
                 </ol>
@@ -451,7 +498,13 @@ function App() {
                   </a>
                   .
                 </p>
-                <p className="mt-4">Built with React and Tailwind CSS, deployed on Vercel.</p>
+                <p className="mt-4">
+                  Built with React and Tailwind CSS, deployed on Vercel. Design inspired by{' '}
+                  <a href="https://brittanychiang.com" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    Brittany Chiang
+                  </a>
+                  .
+                </p>
               </footer>
             </main>
           </div>
