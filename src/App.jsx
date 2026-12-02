@@ -33,11 +33,11 @@ const experience = [
       'Built a bilingual (English/Chinese) voice-control app for the Lite3 quadruped on my own. It runs fully on local models (faster-whisper, Qwen 2.5 3B, Piper TTS) and uses LLM function calling to turn conversation into robot commands.',
       'Gated every robot action behind a FastAPI server with a wake word, an action allowlist, and telemetry and posture checks.',
       'Lead developer on a 4-week team project porting the app to the Bobcat S10 and adding voice-and-vision person following.',
-      "Ran the company's reinforcement-learning pipeline and simulator for the Lite3 on rented GPUs, and prototyped a basic vision-language-action (VLA) model on the robot's camera stream.",
+      "Ran the company's PyTorch-based reinforcement-learning pipeline and simulator for the Lite3 on Ubuntu with ROS2 and rented GPUs, and prototyped a basic vision-language-action (VLA) model on the robot's camera stream with an open-source navigation stack.",
       // TODO(junleng): results bullet, e.g. end-to-end latency and command accuracy on N test utterances.
     ],
     video: null, // TODO(junleng): demo video URL, if the company allows.
-    tags: ['Python', 'FastAPI', 'Qwen 2.5', 'faster-whisper', 'Piper TTS', 'LLM function calling', 'RL simulation'],
+    tags: ['Python', 'PyTorch', 'ROS2', 'FastAPI', 'Qwen 2.5', 'faster-whisper', 'Piper TTS', 'LLM function calling', 'RL simulation'],
   },
   {
     period: 'Oct 2022 - Oct 2024',
@@ -84,7 +84,7 @@ const projects = [
         paid booking apps (about $20 per game) too expensive. Launches with{' '}
         <strong className="font-medium text-fg">51</strong> free courts. &ldquo;I&apos;m here now&rdquo; check-ins are
         verified within 300 m of the court without storing the user&apos;s location, and community-submitted courts
-        are reviewed before they go live. The app is in testing, with the iOS and Android release in progress.
+        are reviewed before they go live. The app is in testing, with the iOS and Android release in progress. Applied to the SUTD Baby Shark Fund in December 2026.
       </>
     ),
     tags: ['React Native', 'Expo', 'PostgreSQL'],
@@ -156,10 +156,11 @@ const skills = [
   { title: 'Languages', items: 'Python, JavaScript, SQL, HTML/CSS' },
   {
     title: 'AI and ML',
-    items: 'LLM function calling, Qwen 2.5, faster-whisper, Piper TTS, YOLOv8, ByteTrack, OpenCV, RL simulation, HMMs',
+    items: 'PyTorch, LLM function calling, Qwen 2.5, faster-whisper, Piper TTS, YOLOv8, ByteTrack, OpenCV, RL simulation, HMMs',
   },
+  { title: 'Robotics', items: 'ROS2, Ubuntu/Linux, Raspberry Pi' },
   { title: 'Frameworks', items: 'FastAPI, Flask, React Native, Expo, NumPy, pandas' },
-  { title: 'Tools', items: 'Git/GitHub, PostgreSQL, Google Firestore, Jupyter, pytest, Raspberry Pi' },
+  { title: 'Tools', items: 'Git/GitHub, PostgreSQL, Google Firestore, Jupyter, pytest' },
   { title: 'Spoken', items: 'English, Mandarin (conversational)' },
 ];
 
@@ -295,7 +296,7 @@ function App() {
                 <p className="mt-2 text-sm text-fg-subtle">CS &amp; Design @ SUTD</p>
                 <p className="mt-6 inline-flex items-center gap-2 text-sm text-fg-muted">
                   <span className="size-1.5 rounded-full bg-brand-bright" aria-hidden="true" />
-                  Seeking an ML/AI internship, Sep - Dec 2027
+                  Seeking an ML/AI or robotics internship, Sep - Dec 2027
                 </p>
 
                 <nav className="mt-16 hidden lg:block" aria-label="In-page navigation">
@@ -358,7 +359,7 @@ function App() {
                   <p>
                     I&apos;m a Computer Science and Design student at the{' '}
                     <span className="text-fg">Singapore University of Technology and Design</span>, graduating in
-                    2029 and looking for an ML/AI internship from September to December 2027.{' '}
+                    2029 and looking for an ML/AI or robotics internship from September to December 2027.{' '}
                     {exchangeOver ? 'I spent September to December 2026 on exchange at' : 'From September to December 2026 I\'m on exchange at'}{' '}
                     <span className="text-fg">Zhejiang University</span> in Hangzhou.
                   </p>
