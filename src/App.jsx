@@ -30,14 +30,16 @@ const experience = [
     company: 'DEEP Robotics',
     note: 'Hangzhou, China',
     bullets: [
-      'Built a bilingual (English/Chinese) voice-control app for the Lite3 quadruped on my own. It runs fully on local models (faster-whisper, Qwen 2.5 3B, Piper TTS) and uses LLM function calling to turn conversation into robot commands.',
-      'Gated every robot action behind a FastAPI server with a wake word, an action allowlist, and telemetry and posture checks.',
-      'Lead developer on a 4-week team project porting the app to the Bobcat S10 and adding voice-and-vision person following.',
-      "Ran the company's PyTorch-based reinforcement-learning pipeline and simulator for the Lite3 on Ubuntu with ROS2 and rented GPUs, and prototyped a basic vision-language-action (VLA) model on the robot's camera stream with an open-source navigation stack.",
-      // TODO(junleng): results bullet, e.g. end-to-end latency and command accuracy on N test utterances.
+      'Built the onboard voice, vision and motion stack for the Bobcat S10 under a no-laptop constraint: streaming bilingual ASR (sherpa-onnx), intent routing with stop priority, local TTS, and a reverse-engineered UDP motion protocol.',
+      'Cut voice-to-motion latency from 3.5 s to 1.5 s by profiling each stage and removing a redundant decode pass.',
+      'Built 4-camera person search (YOLOv8n, ONNX on CPU) with closed-loop IMU turning over ROS 2; on hardware the robot turned 90° to face the person within 5°.',
+      'Designed safety-first person following: box-based range and bearing, and pulsed steps with re-acquisition after each one. In a supervised hardware test it aborted on its own when a second person appeared. Continuous mode stayed off after I diagnosed a failed LiDAR. 28 automated tests.',
+      "Ran an offline LLM (Qwen2.5-1.5B, llama.cpp) on the robot's CPU; pinning it to the fast cores gave +75% throughput.",
+      "Earlier, on the Lite3: built a bilingual voice assistant on a laptop over the robot's Wi-Fi (faster-whisper, a local 3B LLM using function calling to choose robot actions with Qwen 2.5 and later Llama 3.2, Piper TTS), with every action gated behind a FastAPI server (wake word, action allowlist, telemetry and posture checks).",
+      "Ran the company's PyTorch reinforcement-learning pipeline for the Lite3 in simulation with ROS 2.",
     ],
     video: null, // TODO(junleng): demo video URL, if the company allows.
-    tags: ['Python', 'PyTorch', 'ROS2', 'FastAPI', 'Qwen 2.5', 'faster-whisper', 'Piper TTS', 'LLM function calling', 'RL simulation'],
+    tags: ['Python', 'ROS 2', 'sherpa-onnx', 'YOLOv8', 'ONNX', 'llama.cpp', 'FastAPI', 'PyTorch'],
   },
   {
     period: 'Oct 2022 - Oct 2024',
@@ -82,7 +84,7 @@ const projects = [
       <>
         Mobile app for finding pickup futsal games at free public courts in Singapore, started because friends found
         paid booking apps (about $20 per game) too expensive. Launches with{' '}
-        <strong className="font-medium text-fg">51</strong> free courts. &ldquo;I&apos;m here now&rdquo; check-ins are
+        <strong className="font-medium text-fg">53</strong> free courts. &ldquo;I&apos;m here now&rdquo; check-ins are
         verified within 300 m of the court without storing the user&apos;s location, and community-submitted courts
         are reviewed before they go live. The app is in testing, with the iOS and Android release in progress. Applied to the SUTD Baby Shark Fund in December 2026.
       </>
@@ -122,16 +124,6 @@ const projects = [
     ),
     tags: ['Python', 'NumPy', 'pandas', 'pytest', 'HMM', 'Monte Carlo'],
   },
-  {
-    title: 'FragmentAI',
-    meta: 'Live on Vercel',
-    href: 'https://fragment-ai-jun-lengs-projects.vercel.app/',
-    image: '/fragmentai-preview.webp',
-    imageAlt: 'FragmentAI task-planning web app built with React and the ChatGPT API',
-    description:
-      'Task-planning app that turns a typed prompt into a personalised task list through the ChatGPT API. Google sign-in, with tasks and chat history stored in Firestore.',
-    tags: ['React', 'ChatGPT API', 'Firestore', 'Tailwind CSS', 'Vercel'],
-  },
 ];
 
 const education = [
@@ -155,10 +147,11 @@ const education = [
 const skills = [
   { title: 'Languages', items: 'Python, JavaScript, SQL, HTML/CSS' },
   {
-    title: 'AI and ML',
-    items: 'PyTorch, LLM function calling, Qwen 2.5, faster-whisper, Piper TTS, YOLOv8, ByteTrack, OpenCV, RL simulation, HMMs',
+    title: 'AI & ML',
+    items:
+      'PyTorch, computer vision (YOLOv8, ByteTrack, OpenCV), speech recognition and TTS, on-device LLMs (llama.cpp, function calling), ONNX, HMMs',
   },
-  { title: 'Robotics', items: 'ROS2, Ubuntu/Linux, Raspberry Pi' },
+  { title: 'Robotics', items: 'ROS 2, Ubuntu/Linux, embedded Linux / systemd, Raspberry Pi' },
   { title: 'Frameworks', items: 'FastAPI, Flask, React Native, Expo, NumPy, pandas' },
   { title: 'Tools', items: 'Git/GitHub, PostgreSQL, Google Firestore, Jupyter, pytest' },
   { title: 'Spoken', items: 'English, Mandarin (conversational)' },
@@ -364,17 +357,17 @@ function App() {
                     <span className="text-fg">Zhejiang University</span> in Hangzhou.
                   </p>
                   <p>
-                    {exchangeOver ? 'During the exchange I interned' : 'Alongside it I\'m interning'} at{' '}
-                    <span className="text-fg">DEEP Robotics</span>, where I built a bilingual voice-control app for
-                    the Lite3 quadruped that runs entirely on local models and turns conversation into robot commands
-                    through LLM function calling.
+                    At <span className="text-fg">DEEP Robotics</span> I built voice and vision control for quadruped
+                    robots, first a laptop-based voice assistant for the Lite3, then a stack that runs entirely on the
+                    Bobcat S10 itself: offline bilingual speech recognition, command handling, an offline LLM for
+                    questions, person search with closed-loop turning, and safety-first person following.
                   </p>
                   <p>
-                    Outside of that I built a <span className="text-fg">Monte Carlo risk engine</span>{' '}
+                    Outside of that I&apos;m founding <span className="text-fg">Kaki</span>, a mobile app for pickup
+                    futsal at free public courts in Singapore, led the software for{' '}
+                    <span className="text-fg">SuperCart</span>, a real-time computer vision checkout, and built a{' '}
+                    <span className="text-fg">Monte Carlo risk engine</span> with a from-scratch HMM.
                     {/* TODO(junleng): link "Monte Carlo risk engine" to the repo once it's public. */}
-                    with a from-scratch HMM, led the software for <span className="text-fg">SuperCart</span>, a
-                    real-time computer vision checkout, and I&apos;m founding <span className="text-fg">Kaki</span>, a
-                    mobile app for pickup futsal at free public courts in Singapore.
                   </p>
                 </div>
               </Section>
