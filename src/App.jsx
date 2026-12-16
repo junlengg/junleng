@@ -28,18 +28,42 @@ const experience = [
     period: 'Oct - Dec 2026',
     role: 'Robotics Software Intern',
     company: 'DEEP Robotics',
-    note: 'Hangzhou, China',
+    note: 'Hangzhou, China · On-site',
+    intro:
+      "Built voice and vision control for DEEP Robotics' quadrupeds, from a laptop prototype on the Lite3 to a fully onboard stack on the Lynx S10.",
     bullets: [
-      'Built the onboard voice, vision and motion stack for the Bobcat S10 under a no-laptop constraint: streaming bilingual ASR (sherpa-onnx), intent routing with stop priority, local TTS, and a reverse-engineered UDP motion protocol.',
-      'Cut voice-to-motion latency from 3.5 s to 1.5 s by profiling each stage and removing a redundant decode pass.',
-      'Built 4-camera person search (YOLOv8n, ONNX on CPU) with closed-loop IMU turning over ROS 2; on hardware the robot turned 90° to face the person within 5°.',
+      'Built the onboard voice, vision and motion stack for the S10 under a no-laptop constraint: streaming bilingual ASR (sherpa-onnx), intent routing with stop priority, local TTS, and a reverse-engineered UDP motion protocol.',
+      'Cut voice-to-motion latency from 3.5 s to 1.5 s.',
+      'Built 4-camera person search (YOLOv8n, ONNX on CPU) with closed-loop IMU turning. On hardware, the robot turned 90° to face the person within 5°.',
       'Designed safety-first person following: box-based range and bearing, and pulsed steps with re-acquisition after each one. In a supervised hardware test it aborted on its own when a second person appeared. Continuous mode stayed off after I diagnosed a failed LiDAR. 28 automated tests.',
       "Ran an offline LLM (Qwen2.5-1.5B, llama.cpp) on the robot's CPU; pinning it to the fast cores gave +75% throughput.",
-      "Earlier, on the Lite3: built a bilingual voice assistant on a laptop over the robot's Wi-Fi (faster-whisper, a local 3B LLM using function calling to choose robot actions with Qwen 2.5 and later Llama 3.2, Piper TTS), with every action gated behind a FastAPI server (wake word, action allowlist, telemetry and posture checks).",
-      "Ran the company's PyTorch reinforcement-learning pipeline for the Lite3 in simulation with ROS 2.",
+      "Earlier, on the Lite3: built an offline voice assistant (faster-whisper, a local 3B LLM choosing robot actions, Piper TTS) running on a laptop over the robot's Wi-Fi, and built an RL pipeline in simulation.",
     ],
     video: null, // TODO(junleng): demo video URL, if the company allows.
-    tags: ['Python', 'ROS 2', 'sherpa-onnx', 'YOLOv8', 'ONNX', 'llama.cpp', 'FastAPI', 'PyTorch'],
+    tags: ['Python', 'ROS 2', 'sherpa-onnx', 'YOLOv8', 'ONNX', 'llama.cpp', 'PyTorch'],
+  },
+  {
+    period: 'Oct 2026 - Present',
+    role: 'Founder',
+    company: 'Kaki',
+    href: 'https://kaki-sg.com',
+    note: 'kaki-sg.com',
+    intro:
+      'Kaki shows which free futsal courts in Singapore have players on them now or later in the day, so people can find pickup games without paying for organised sessions.',
+    bullets: [
+      'Designed and built the iOS and Android app with React Native, Expo and PostgreSQL, including check-ins with arrival and departure times and admin-approved court additions.',
+      'Mapped 54 free courts across Singapore. Launching on the App Store and Play Store in January 2027.',
+    ],
+    tags: ['React Native', 'Expo', 'PostgreSQL'],
+  },
+  {
+    period: '2021 - 2022',
+    role: 'Software Developer',
+    company: 'Aktus M.U. Kreativ',
+    note: 'Intern, then freelance',
+    description:
+      'Built an attendance app for about 100 employees with JavaScript, Flask and Firestore, with a Google Maps location check.',
+    tags: ['JavaScript', 'Flask', 'Firestore', 'Google Maps API'],
   },
   {
     period: 'Oct 2022 - Oct 2024',
@@ -50,47 +74,11 @@ const experience = [
       'Automated Excel record-keeping with VBA and managed In-Camp Training call-ups for NSmen through the Postman system.',
     tags: ['Excel', 'VBA'],
   },
-  {
-    period: 'Mar - Aug 2022',
-    role: 'Software Developer',
-    company: 'Aktus M.U. Kreativ',
-    note: 'Freelance',
-    description:
-      'As the sole developer, replaced paper timesheets for about 100 employees with a clock-in web app. Blocked off-site clock-ins by checking each device\'s location against the office address with the Google Maps API.',
-    tags: ['JavaScript', 'Flask', 'Firestore', 'Google Maps API'],
-  },
-  {
-    period: 'Mar - Jul 2021',
-    role: 'Software Developer Intern',
-    company: 'Aktus M.U. Kreativ',
-    note: 'Internship',
-    description:
-      'Unblocked the move from MVP to beta by fixing the Firestore security rules, and stopped duplicate clock-ins caused by page refreshes.',
-    tags: ['JavaScript', 'Firestore'],
-  },
 ];
 
 // Optional link fields on each project: href (title link), repo, demo, video.
 // Leave a field null to hide it.
 const projects = [
-  {
-    title: 'Kaki',
-    meta: 'Founder · Oct 2026 - present',
-    href: 'https://kaki-sg.com',
-    image: null, // TODO(junleng): set to '/kaki.webp' once the landing-page phone mockup screenshot is in /public.
-    imageAlt: 'Kaki mobile app for finding pickup futsal games at free public courts in Singapore',
-    waitlist: null, // TODO(junleng): waitlist number.
-    description: (
-      <>
-        Mobile app for finding pickup futsal games at free public courts in Singapore, started because friends found
-        paid booking apps (about $20 per game) too expensive. Launches with{' '}
-        <strong className="font-medium text-fg">53</strong> free courts. &ldquo;I&apos;m here now&rdquo; check-ins are
-        verified within 300 m of the court without storing the user&apos;s location, and community-submitted courts
-        are reviewed before they go live. The app is in testing, with the iOS and Android release in progress. Applied to the SUTD Baby Shark Fund in December 2026.
-      </>
-    ),
-    tags: ['React Native', 'Expo', 'PostgreSQL'],
-  },
   {
     title: 'SuperCart',
     meta: 'Team project · Jan - Mar 2026',
@@ -109,28 +97,24 @@ const projects = [
     tags: ['Python', 'YOLOv8', 'ByteTrack', 'OpenCV', 'Flask', 'Socket.IO', 'Raspberry Pi'],
   },
   {
-    title: 'HMM Regime Model & Monte Carlo Risk Engine',
+    title: 'Gaussian HMM from Scratch',
     meta: 'Personal project · 2026',
-    repo: null, // TODO(junleng): HMM / risk engine repo URL.
+    repo: null, // TODO(junleng): HMM repo URL.
     description: (
       <>
-        A 3-regime Gaussian hidden Markov model written from scratch (EM with forward-backward), with the core math
-        covered by <strong className="font-medium text-fg">19</strong> pytest tests. It scales exposure by volatility
-        regime inside a risk and backtesting engine that compares five position-sizing rules (buy-and-hold, volatility
-        targeting, HMM regimes, GBM-VaR and Heston-VaR) under one cost model, with 10 bps transaction costs and a
-        one-period signal lag. The VaR rules size positions from 95% VaR by simulating 2,500 correlated GBM and
-        Heston-style paths per 21-day rebalance, with a 2% loss budget and a 2x leverage cap.
+        A 3-state Gaussian hidden Markov model written from scratch in Python (EM with forward-backward), with the core
+        math covered by <strong className="font-medium text-fg">19</strong> pytest tests.
       </>
     ),
-    tags: ['Python', 'NumPy', 'pandas', 'pytest', 'HMM', 'Monte Carlo'],
+    tags: ['Python', 'NumPy', 'pytest'],
   },
 ];
 
 const education = [
   {
-    period: '2025 - May 2029',
+    period: 'Sep 2025 - May 2029',
     school: 'Singapore University of Technology and Design',
-    credential: 'Bachelor of Engineering, Computer Science and Design',
+    credential: 'Bachelor of Computer Science and Design (expected)',
   },
   {
     period: 'Sep - Dec 2026',
@@ -140,7 +124,7 @@ const education = [
   {
     period: '2019 - 2021',
     school: 'Nanyang Polytechnic',
-    credential: 'Diploma in Information Technology, AI Specialization',
+    credential: 'Diploma in Information Technology (AI)',
   },
 ];
 
@@ -156,9 +140,6 @@ const skills = [
   { title: 'Tools', items: 'Git/GitHub, PostgreSQL, Google Firestore, Jupyter, pytest' },
   { title: 'Spoken', items: 'English, Mandarin (conversational)' },
 ];
-
-// The exchange runs Sep to Dec 2026; copy switches to past tense once it ends.
-const exchangeOver = new Date() >= new Date(2027, 0, 1);
 
 const linkClass = 'font-medium text-brand underline-offset-4 transition hover:underline';
 
@@ -284,12 +265,14 @@ function App() {
                   <a href="/">Poh Jun Leng</a>
                 </h1>
                 <h2 className="mt-3 text-lg font-medium tracking-tight text-fg sm:text-xl">
-                  I build ML systems that run on real hardware.
+                  Robotics &amp; AI Software
                 </h2>
-                <p className="mt-2 text-sm text-fg-subtle">CS &amp; Design @ SUTD</p>
+                <p className="mt-2 max-w-xs text-sm text-fg-subtle">
+                  Onboard voice + vision control for quadrupeds at DEEP Robotics · Founder, Kaki · CS @ SUTD
+                </p>
                 <p className="mt-6 inline-flex items-center gap-2 text-sm text-fg-muted">
                   <span className="size-1.5 rounded-full bg-brand-bright" aria-hidden="true" />
-                  Seeking an ML/AI or robotics internship, Sep - Dec 2027
+                  Seeking AI, robotics or software engineering internships, Sep - Dec 2027
                 </p>
 
                 <nav className="mt-16 hidden lg:block" aria-label="In-page navigation">
@@ -350,24 +333,9 @@ function App() {
               <Section id="about" label="About">
                 <div className="space-y-4 leading-relaxed">
                   <p>
-                    I&apos;m a Computer Science and Design student at the{' '}
-                    <span className="text-fg">Singapore University of Technology and Design</span>, graduating in
-                    2029 and looking for an ML/AI or robotics internship from September to December 2027.{' '}
-                    {exchangeOver ? 'I spent September to December 2026 on exchange at' : 'From September to December 2026 I\'m on exchange at'}{' '}
-                    <span className="text-fg">Zhejiang University</span> in Hangzhou.
-                  </p>
-                  <p>
-                    At <span className="text-fg">DEEP Robotics</span> I built voice and vision control for quadruped
-                    robots, first a laptop-based voice assistant for the Lite3, then a stack that runs entirely on the
-                    Bobcat S10 itself: offline bilingual speech recognition, command handling, an offline LLM for
-                    questions, person search with closed-loop turning, and safety-first person following.
-                  </p>
-                  <p>
-                    Outside of that I&apos;m founding <span className="text-fg">Kaki</span>, a mobile app for pickup
-                    futsal at free public courts in Singapore, led the software for{' '}
-                    <span className="text-fg">SuperCart</span>, a real-time computer vision checkout, and built a{' '}
-                    <span className="text-fg">Monte Carlo risk engine</span> with a from-scratch HMM.
-                    {/* TODO(junleng): link "Monte Carlo risk engine" to the repo once it's public. */}
+                    I build software that has to work in the real world, on robots, on phones, and for people
+                    who&apos;ll actually use it. Looking for AI, robotics or software engineering internships for
+                    Sep&ndash;Dec 2027.
                   </p>
                 </div>
               </Section>
@@ -377,9 +345,26 @@ function App() {
                   {experience.map((item) => (
                     <Entry key={item.role + item.period} aside={<DateLabel>{item.period}</DateLabel>}>
                       <h3 className="font-medium leading-snug text-fg">
-                        {item.role} <span className="text-fg-subtle">·</span> {item.company}
+                        {item.role} <span className="text-fg-subtle">·</span>{' '}
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/link inline-flex items-baseline transition hover:text-brand focus-visible:text-brand"
+                          >
+                            {item.company}
+                            <ArrowUpRight
+                              className="ml-1 size-4 translate-y-0.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:translate-y-0"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          item.company
+                        )}
                       </h3>
-                      <p className="mt-0.5 text-sm text-fg-subtle">{item.note}</p>
+                      {item.note && <p className="mt-0.5 text-sm text-fg-subtle">{item.note}</p>}
+                      {item.intro && <p className="mt-2 text-sm leading-relaxed">{item.intro}</p>}
                       {item.bullets ? (
                         <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed marker:text-fg-subtle">
                           {item.bullets.map((bullet) => (
