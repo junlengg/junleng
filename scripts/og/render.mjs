@@ -1,4 +1,4 @@
-// Renders scripts/og/template.html to public/og-v3.png (1200x630).
+// Renders scripts/og/template.html to public/og-v5.png (1200x630).
 // Usage: npm run og
 // Uses the local Google Chrome if installed, otherwise Playwright's Chromium
 // (install it once with `npx playwright install chromium`).
@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const template = path.join(root, 'scripts/og/template.html');
-const output = path.join(root, 'public/og-v3.png');
+const output = path.join(root, 'public/og-v5.png');
 
 let browser;
 try {

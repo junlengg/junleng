@@ -20,7 +20,7 @@ const socials = [
   { label: 'GitHub', href: GITHUB, icon: Github },
   { label: 'LinkedIn', href: LINKEDIN, icon: Linkedin },
   { label: 'Email', href: `mailto:${EMAIL}`, icon: Mail },
-  { label: 'Résumé (PDF, opens in a new tab)', title: 'Résumé', href: '/resume.pdf', icon: FileText, newTab: true },
+  { label: 'Résumé (PDF, opens in a new tab)', title: 'Résumé', href: '/JunLengResume.pdf', icon: FileText, newTab: true },
 ];
 
 const experience = [

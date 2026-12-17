@@ -1,25 +1,12 @@
 <!doctype html>
-<!-- Open Graph image template. Rendered to public/og-v3.png by scripts/og/render.mjs (npm run og). -->
+<!-- Open Graph image template. Rendered to public/og-v5.png by scripts/og/render.mjs (npm run og). -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600&display=block" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&display=block" rel="stylesheet" />
     <style>
-      @font-face {
-        font-family: 'JetBrains Mono';
-        src: url('../../public/fonts/jetbrains-mono-400.ttf') format('truetype');
-        font-weight: 400;
-      }
-
-      :root {
-        --ink: #111113;
-        --line-strong: #5a6169;
-        --fg: #edeef0;
-        --brand: #75c7f0;
-      }
-
       * {
         margin: 0;
         box-sizing: border-box;
@@ -33,131 +20,42 @@
       }
 
       body {
-        position: relative;
-        background-color: var(--ink);
-        /* Faint 64px grid, same as the previous OG image. */
-        background-image:
-          linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-        background-size: 64px 64px;
-      }
-
-      .text {
-        position: absolute;
-        left: 84px;
-        top: 50%;
-        transform: translateY(-46%);
+        background: #000;
+        font-family: 'Geist', sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 96px;
       }
 
       h1 {
-        font-family: 'Geist', sans-serif;
         font-weight: 600;
-        font-size: 96px;
+        font-size: 104px;
         letter-spacing: -0.035em;
         line-height: 1;
-        color: var(--fg);
+        color: #fff;
       }
 
-      p {
-        margin-top: 36px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 23px;
-        line-height: 1.6;
-        color: var(--brand);
+      .role {
+        margin-top: 32px;
+        font-weight: 600;
+        font-size: 44px;
+        letter-spacing: -0.02em;
+        color: #edeef0;
       }
 
-      .tag {
-        color: var(--fg);
+      .detail {
+        margin-top: 20px;
+        font-weight: 400;
+        font-size: 28px;
+        line-height: 1.4;
+        color: #9ba1a6;
       }
-
-      /* Abstract "code" lines on the right, with one block highlighted in a selection bracket. */
-      .code {
-        position: absolute;
-        right: 72px;
-        top: 105px;
-        width: 260px;
-      }
-
-      .row {
-        position: relative;
-        height: 20px;
-      }
-
-      .row::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 9px;
-        width: 2px;
-        height: 2px;
-        background: var(--line-strong);
-      }
-
-      .row span {
-        position: absolute;
-        top: 9px;
-        height: 2px;
-        background: var(--line-strong);
-        opacity: 0.8;
-      }
-
-      .row.hl span {
-        background: var(--brand);
-        opacity: 1;
-      }
-
-      .bracket {
-        position: absolute;
-        left: 24px;
-        width: 236px;
-        top: 156px;
-        height: 108px;
-      }
-
-      .bracket i {
-        position: absolute;
-        width: 16px;
-        height: 16px;
-        border-color: var(--brand);
-        border-style: solid;
-        border-width: 0;
-      }
-
-      .bracket i:nth-child(1) { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
-      .bracket i:nth-child(2) { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
-      .bracket i:nth-child(3) { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
-      .bracket i:nth-child(4) { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
     </style>
   </head>
   <body>
-    <div class="text">
-      <h1>Poh Jun Leng</h1>
-      <p><span class="tag">ML &amp; AI ·</span> LLM robotics, computer vision,<br />probabilistic modelling</p>
-    </div>
-
-    <div class="code" aria-hidden="true">
-      <div class="row"><span style="left: 24px; width: 130px"></span></div>
-      <div class="row"><span style="left: 52px; width: 60px"></span></div>
-      <div class="row"><span style="left: 52px; width: 100px"></span></div>
-      <div class="row"><span style="left: 80px; width: 140px"></span></div>
-      <div class="row"><span style="left: 80px; width: 40px"></span></div>
-      <div class="row"><span style="left: 52px; width: 120px"></span></div>
-      <div class="row"><span style="left: 24px; width: 90px"></span></div>
-      <div class="row"><span style="left: 24px; width: 130px"></span></div>
-      <div class="row hl"><span style="left: 38px; width: 120px"></span></div>
-      <div class="row hl"><span style="left: 66px; width: 40px"></span></div>
-      <div class="row hl"><span style="left: 66px; width: 120px"></span></div>
-      <div class="row hl"><span style="left: 94px; width: 60px"></span></div>
-      <div class="row hl"><span style="left: 94px; width: 40px"></span></div>
-      <div class="row"><span style="left: 52px; width: 40px"></span></div>
-      <div class="row"><span style="left: 52px; width: 100px"></span></div>
-      <div class="row"><span style="left: 24px; width: 130px"></span></div>
-      <div class="row"><span style="left: 24px; width: 90px"></span></div>
-      <div class="row"><span style="left: 52px; width: 60px"></span></div>
-      <div class="row"><span style="left: 80px; width: 120px"></span></div>
-      <div class="row"><span style="left: 52px; width: 100px"></span></div>
-      <div class="row"><span style="left: 24px; width: 90px"></span></div>
-      <div class="bracket"><i></i><i></i><i></i><i></i></div>
-    </div>
+    <h1>Poh Jun Leng</h1>
+    <p class="role">Robotics &amp; AI Software</p>
+    <p class="detail">Onboard voice + vision control for quadrupeds at DEEP Robotics<br />Founder, Kaki · CS @ SUTD</p>
   </body>
 </html>
