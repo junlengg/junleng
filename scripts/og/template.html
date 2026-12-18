@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Open Graph image template. Rendered to public/og-v5.png by scripts/og/render.mjs (npm run og). -->
+<!-- Open Graph image template. Rendered to public/og-v6.png by scripts/og/render.mjs (npm run og). -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -26,6 +26,19 @@
         flex-direction: column;
         justify-content: center;
         padding: 0 96px;
+        position: relative;
+      }
+
+      /* Lighter strip along the bottom edge, so the image has a visible edge
+         when LinkedIn fills the card behind it with the image's dark colour. */
+      body::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 12px;
+        background: #75c7f0;
       }
 
       h1 {
