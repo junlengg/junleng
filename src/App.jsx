@@ -33,8 +33,8 @@ const experience = [
       "Built voice and vision control for DEEP Robotics' quadrupeds, from a laptop prototype on the Lite3 to a fully onboard stack on the Lynx S10.",
     bullets: [
       'Built the onboard voice, vision and motion stack for the S10 under a no-laptop constraint: streaming bilingual ASR (sherpa-onnx), intent routing with stop priority, local TTS, and a reverse-engineered UDP motion protocol.',
-      'Cut voice-to-motion latency from 3.5 s to 1.5 s.',
-      'Built 4-camera person search (YOLOv8n, ONNX on CPU) with closed-loop IMU turning. On hardware, the robot turned 90° to face the person within 5°.',
+      'Cut voice-to-motion latency from ~3.5 s to ~1.5 s by halving the endpoint silence window and skipping the second (offline) ASR decode when the streaming result already matched a command.',
+      'Built 4-camera person search (YOLOv8n, ONNX on CPU) with closed-loop turning (yaw over the reverse-engineered UDP protocol, IMU heading over ROS 2). On hardware, the robot turned 90° to face the person within 5°.',
       'Designed safety-first person following: box-based range and bearing, and pulsed steps with re-acquisition after each one. In a supervised hardware test it aborted on its own when a second person appeared. Continuous mode stayed off after I diagnosed a failed LiDAR. 28 automated tests.',
       "Ran an offline LLM (Qwen2.5-1.5B, llama.cpp) on the robot's CPU; pinning it to the fast cores gave +75% throughput.",
       "Earlier, on the Lite3: built an offline voice assistant (faster-whisper, a local 3B LLM choosing robot actions, Piper TTS) running on a laptop over the robot's Wi-Fi, and built an RL pipeline in simulation.",
@@ -52,7 +52,7 @@ const experience = [
       'Kaki shows which free futsal courts in Singapore have players on them now or later in the day, so people can find pickup games without paying for organised sessions.',
     bullets: [
       'Designed and built the iOS and Android app with React Native, Expo and PostgreSQL, including check-ins with arrival and departure times and admin-approved court additions.',
-      'Mapped 54 free courts across Singapore. Launching on the App Store and Play Store in January 2027.',
+      'Mapped 47 free courts in 19 towns; piloting in Tampines. App Store launch January 2027, Android to follow.',
     ],
     tags: ['React Native', 'Expo', 'PostgreSQL'],
   },
@@ -114,7 +114,7 @@ const education = [
   {
     period: 'Sep 2025 - May 2029',
     school: 'Singapore University of Technology and Design',
-    credential: 'Bachelor of Computer Science and Design (expected)',
+    credential: 'Bachelor of Engineering (Computer Science and Design) (expected)',
   },
   {
     period: 'Sep - Dec 2026',
