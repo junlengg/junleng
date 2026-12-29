@@ -40,7 +40,7 @@ const experience = [
       "Earlier, on the Lite3: built an offline voice assistant (faster-whisper, a local 3B LLM choosing robot actions, Piper TTS) running on a laptop over the robot's Wi-Fi, and built an RL pipeline in simulation.",
     ],
     video: null, // TODO(junleng): demo video URL, if the company allows.
-    tags: ['Python', 'ROS 2', 'sherpa-onnx', 'YOLOv8', 'ONNX', 'llama.cpp', 'PyTorch'],
+    tags: ['Python', 'ROS 2', 'sherpa-onnx', 'YOLOv8', 'ONNX', 'llama.cpp'],
   },
   {
     period: 'Oct 2026 - Present',
@@ -51,10 +51,11 @@ const experience = [
     intro:
       'Kaki shows which free futsal courts in Singapore have players on them now or later in the day, so people can find pickup games without paying for organised sessions.',
     bullets: [
-      'Designed and built the iOS and Android app with React Native, Expo and PostgreSQL, including check-ins with arrival and departure times and admin-approved court additions.',
-      'Mapped 47 free courts in 19 towns; piloting in Tampines. App Store launch January 2027, Android to follow.',
+      'Designed and built the iOS and Android app with React Native, Expo and Supabase (PostgreSQL), with check-ins verified within 300 m, arrival and departure times, and admin-approved court additions.',
+      'Mapped 47 free courts in 19 towns, piloting 7 in Tampines and Simei. iPhone launch 23 January 2027, Android to follow.',
+      "Selected for SUTD's Baby Shark Fund (S$2,000 grant, released by milestone).",
     ],
-    tags: ['React Native', 'Expo', 'PostgreSQL'],
+    tags: ['React Native', 'Expo', 'Supabase', 'PostgreSQL'],
   },
   {
     period: '2021 - 2022',
@@ -79,6 +80,36 @@ const experience = [
 // Optional link fields on each project: href (title link), repo, demo, video.
 // Leave a field null to hide it.
 const projects = [
+  {
+    title: 'Lynx S10 Voice + Vision',
+    meta: 'Open source · Dec 2026',
+    href: 'https://github.com/junlengg/lynx-s10-voice-vision',
+    repo: 'https://github.com/junlengg/lynx-s10-voice-vision',
+    description: (
+      <>
+        Open-sourced my DEEP Robotics internship code: offline bilingual voice control, 4-camera person search and
+        on-robot LLM Q&amp;A, all running on the Lynx S10 quadruped. <strong className="font-medium text-fg">28</strong>{' '}
+        unit tests in CI, a demo, and documented latency results, safety design and limits. Prototyped camera-guided
+        person following that sends zero velocity when unsure; in a supervised test it aborted on its own when a second
+        person appeared.
+      </>
+    ),
+    tags: ['Python', 'ROS 2', 'ONNX', 'sherpa-onnx', 'llama.cpp'],
+  },
+  {
+    title: 'Lite3 Voice Assistant',
+    meta: 'Open source · Oct - Nov 2026',
+    href: 'https://github.com/junlengg/lite3-voice-assistant',
+    repo: 'https://github.com/junlengg/lite3-voice-assistant',
+    description: (
+      <>
+        A laptop app that turns Chinese or English speech into spoken replies and robot actions with no cloud. A
+        FastAPI server allows only stationary actions, and only after a wake word plus whitelist, telemetry and
+        posture checks. The stand command was verified on hardware.
+      </>
+    ),
+    tags: ['Python', 'FastAPI', 'faster-whisper', 'Llama 3.2 3B', 'Piper'],
+  },
   {
     title: 'SuperCart',
     meta: 'Team project · Jan - Mar 2026',
@@ -121,7 +152,7 @@ const skills = [
   {
     title: 'AI & ML',
     items:
-      'PyTorch, computer vision (YOLOv8, ByteTrack, OpenCV), speech recognition and TTS, on-device LLMs (llama.cpp, function calling), ONNX',
+      'Computer vision (YOLOv8, ByteTrack, OpenCV), speech recognition and TTS, on-device LLMs (llama.cpp, function calling), ONNX',
   },
   { title: 'Robotics', items: 'ROS 2, Ubuntu/Linux, embedded Linux / systemd, Raspberry Pi' },
   { title: 'Frameworks', items: 'FastAPI, Flask, React Native, Expo, NumPy, pandas' },
