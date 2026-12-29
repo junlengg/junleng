@@ -121,7 +121,7 @@ const skills = [
   {
     title: 'AI & ML',
     items:
-      'PyTorch, computer vision (YOLOv8, ByteTrack, OpenCV), speech recognition and TTS, on-device LLMs (llama.cpp, function calling), ONNX, HMMs',
+      'PyTorch, computer vision (YOLOv8, ByteTrack, OpenCV), speech recognition and TTS, on-device LLMs (llama.cpp, function calling), ONNX',
   },
   { title: 'Robotics', items: 'ROS 2, Ubuntu/Linux, embedded Linux / systemd, Raspberry Pi' },
   { title: 'Frameworks', items: 'FastAPI, Flask, React Native, Expo, NumPy, pandas' },
