@@ -96,18 +96,6 @@ const projects = [
     ),
     tags: ['Python', 'YOLOv8', 'ByteTrack', 'OpenCV', 'Flask', 'Socket.IO', 'Raspberry Pi'],
   },
-  {
-    title: 'Gaussian HMM from Scratch',
-    meta: 'Personal project · 2026',
-    repo: null, // TODO(junleng): HMM repo URL.
-    description: (
-      <>
-        A 3-state Gaussian hidden Markov model written from scratch in Python (EM with forward-backward), with the core
-        math covered by <strong className="font-medium text-fg">19</strong> pytest tests.
-      </>
-    ),
-    tags: ['Python', 'NumPy', 'pytest'],
-  },
 ];
 
 const education = [
