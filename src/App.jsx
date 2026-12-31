@@ -52,7 +52,7 @@ const experience = [
       'Kaki shows which free futsal courts in Singapore have players on them now or later in the day, so people can find pickup games without paying for organised sessions.',
     bullets: [
       'Designed and built the iOS and Android app with React Native, Expo and Supabase (PostgreSQL), with check-ins verified within 300 m, arrival and departure times, and admin-approved court additions.',
-      'Mapped 56 courts across Singapore, piloting 6 in Tampines and Simei. iPhone launch 23 January 2027, Android to follow.',
+      'Mapped 52 free courts in 19 towns, piloting 6 in Tampines and Simei. iPhone launch 23 January 2027, Android to follow.',
       "Selected for SUTD's Baby Shark Fund (S$2,000 grant, released by milestone).",
     ],
     tags: ['React Native', 'Expo', 'Supabase', 'PostgreSQL'],
