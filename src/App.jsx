@@ -32,9 +32,9 @@ const experience = [
     intro:
       "Built voice and vision control for DEEP Robotics' quadrupeds, from a laptop prototype on the Lite3 to a fully onboard stack on the Lynx S10.",
     bullets: [
-      'Built the onboard voice, vision and motion stack for the S10 under a no-laptop constraint: streaming bilingual ASR (sherpa-onnx), intent routing with stop priority, local TTS, and a reverse-engineered UDP motion protocol.',
+      "Built the onboard voice, vision and motion stack for the S10 under a no-laptop constraint: streaming bilingual ASR (sherpa-onnx), intent routing with stop priority, local TTS, and a Python client for the robot's UDP motion protocol.",
       'Cut voice-to-motion latency from ~3.5 s to ~1.5 s by halving the endpoint silence window and skipping the second (offline) ASR decode when the streaming result already matched a command.',
-      'Built 4-camera person search (YOLOv8n, ONNX on CPU) with closed-loop turning (yaw over the reverse-engineered UDP protocol, IMU heading over ROS 2). On hardware, the robot turned 90° to face the person within 5°.',
+      "Built 4-camera person search (YOLOv8n, ONNX on CPU) with closed-loop turning (yaw over the robot's UDP motion protocol, IMU heading over ROS 2). On hardware, the robot turned 90° to face the person within 5°.",
       'Designed safety-first person following: box-based range and bearing, and pulsed steps with re-acquisition after each one. In a supervised hardware test it aborted on its own when a second person appeared. Continuous mode stayed off after I diagnosed a failed LiDAR. 28 automated tests.',
       "Ran an offline LLM (Qwen2.5-1.5B, llama.cpp) on the robot's CPU; pinning it to the fast cores gave +75% throughput.",
       "Earlier, on the Lite3: built an offline voice assistant (faster-whisper, a local 3B LLM choosing robot actions, Piper TTS) running on a laptop over the robot's Wi-Fi, and built an RL pipeline in simulation.",
